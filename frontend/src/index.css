@@ -219,3 +219,75 @@ body {
 .tweet-time {
   color: #8899a6;
 }
+
+/* Mode Toggle */
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mode-btn {
+  padding: 10px 24px;
+  background-color: #192734;
+  color: #8899a6;
+  border: 1px solid #38444d;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  background-color: #22303c;
+  color: #ffffff;
+}
+
+.mode-btn.active {
+  background-color: #1da1f2;
+  color: white;
+  border-color: #1da1f2;
+}
+
+/* Tweet Author Info */
+.tweet-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tweet-author-name {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.tweet-author {
+  color: #8899a6;
+  font-weight: normal;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tweet-author:hover {
+  color: #1da1f2;
+  text-decoration: underline;
+}
+
+/* Tweet Links */
+.tweet-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tweet-link {
+  color: #1da1f2;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.tweet-link:hover {
+  text-decoration: underline;
+}
