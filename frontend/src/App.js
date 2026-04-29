@@ -1,51 +1,32 @@
 import React, { useState } from 'react';
 
 function App() {
-  const [mode, setMode] = useState('community'); // 'community' or 'profile'
-  const [handle, setHandle] = useState('');
   const [communityUrl, setCommunityUrl] = useState('');
   const [maxScrolls, setMaxScrolls] = useState(5);
   const [tweets, setTweets] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [searchedTarget, setSearchedTarget] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (mode === 'profile' && !handle.trim()) return;
-    if (mode === 'community' && !communityUrl.trim()) return;
+    if (!communityUrl.trim()) return;
 
     setLoading(true);
     setError('');
     setTweets([]);
 
     try {
-      let response;
-
-      if (mode === 'community') {
-        response = await fetch('http://localhost:5000/api/community', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            community_url: communityUrl.trim(),
-            max_scrolls: maxScrolls,
-          }),
-        });
-      } else {
-        response = await fetch('http://localhost:5000/api/scrape', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            handle: handle.trim(),
-            max_scrolls: maxScrolls,
-          }),
-        });
-      }
+      const response = await fetch('http://localhost:5000/api/community', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          community_url: communityUrl.trim(),
+          max_scrolls: maxScrolls,
+        }),
+      });
 
       const data = await response.json();
 
@@ -55,7 +36,6 @@ function App() {
 
       if (data.success) {
         setTweets(data.tweets);
-        setSearchedTarget(mode === 'community' ? data.community_url : `@${data.handle}`);
       } else {
         throw new Error(data.error || 'Scraping failed');
       }
@@ -79,46 +59,20 @@ function App() {
     <div className="app">
       <header className="header">
         <h1>Arkham</h1>
-        <p style={{ color: '#8899a6' }}>Twitter/X Community & Profile Scanner</p>
+        <p style={{ color: '#8899a6' }}>Twitter/X Community Scanner</p>
       </header>
 
-      {/* Mode Toggle */}
-      <div className="mode-toggle">
-        <button
-          className={`mode-btn ${mode === 'community' ? 'active' : ''}`}
-          onClick={() => setMode('community')}
-        >
-          Community
-        </button>
-        <button
-          className={`mode-btn ${mode === 'profile' ? 'active' : ''}`}
-          onClick={() => setMode('profile')}
-        >
-          Profile
-        </button>
-      </div>
-
       <form className="search-form" onSubmit={handleSubmit}>
-        {mode === 'community' ? (
-          <input
-            type="text"
-            value={communityUrl}
-            onChange={(e) => setCommunityUrl(e.target.value)}
-            placeholder="Paste community URL (e.g. https://x.com/i/communities/123456)"
-            disabled={loading}
-          />
-        ) : (
-          <input
-            type="text"
-            value={handle}
-            onChange={(e) => setHandle(e.target.value)}
-            placeholder="Enter Twitter handle (e.g. elonmusk)"
-            disabled={loading}
-          />
-        )}
+        <input
+          type="text"
+          value={communityUrl}
+          onChange={(e) => setCommunityUrl(e.target.value)}
+          placeholder="Paste community URL (e.g. https://x.com/i/communities/123456)"
+          disabled={loading}
+        />
         <button
           type="submit"
-          disabled={loading || (mode === 'community' ? !communityUrl.trim() : !handle.trim())}
+          disabled={loading || !communityUrl.trim()}
         >
           {loading ? 'Scanning...' : 'Scan'}
         </button>
@@ -140,7 +94,7 @@ function App() {
       {loading && (
         <div className="loading">
           <div className="spinner"></div>
-          <p>Scanning {mode === 'community' ? 'community' : `@${handle}`}...</p>
+          <p>Scanning community...</p>
           <p style={{ fontSize: '14px', marginTop: '10px' }}>This may take a minute</p>
         </div>
       )}
@@ -151,10 +105,11 @@ function App() {
         </div>
       )}
 
+      {/* Community Results */}
       {tweets.length > 0 && (
         <div className="results">
           <div className="results-header">
-            <h2>{mode === 'community' ? 'Community Tweets' : searchedTarget}</h2>
+            <h2>Community Tweets</h2>
             <span className="tweet-count">{tweets.length} tweets found</span>
           </div>
 
@@ -175,9 +130,6 @@ function App() {
                       @{tweet.author}
                     </a>
                   </div>
-                  {tweet.type && (
-                    <span className={`tweet-type ${tweet.type}`}>{tweet.type}</span>
-                  )}
                 </div>
 
                 <div className="tweet-text">{tweet.text}</div>
@@ -225,9 +177,9 @@ function App() {
         </div>
       )}
 
-      {!loading && tweets.length === 0 && !error && searchedTarget && (
+      {!loading && tweets.length === 0 && !error && communityUrl && (
         <div className="loading">
-          <p>No tweets found for {searchedTarget}</p>
+          <p>No tweets found</p>
         </div>
       )}
     </div>
