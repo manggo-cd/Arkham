@@ -14,6 +14,10 @@ Pipeline:
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import asyncio
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 from scrapers import scrape_community, scrape_user_profile, scrape_multiple_users
 from analysis import TweetClassifier, classify_community_tweets, calculate_risk_score
