@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.pyo
+.pyd
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Python virtual environments
+venv/
+env/
+.venv/
+
+# Session/cache files
+.twitter_session.json
+*.log
+
+# Build outputs
+frontend/build/
+dist/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Playwright
+playwright-report/
+test-results/
+
+# Scraped data
+*_tweets_*.json

@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #15202b;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: #1da1f2;
+  margin-bottom: 10px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #38444d;
+  border-radius: 25px;
+  background-color: #192734;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.search-form input::placeholder {
+  color: #8899a6;
+}
+
+.search-form input:focus {
+  outline: none;
+  border-color: #1da1f2;
+}
+
+.search-form button {
+  padding: 12px 24px;
+  background-color: #1da1f2;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-form button:hover:not(:disabled) {
+  background-color: #1a91da;
+}
+
+.search-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.scrolls-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #8899a6;
+}
+
+.scrolls-input input {
+  width: 60px;
+  padding: 8px;
+  border: 1px solid #38444d;
+  border-radius: 8px;
+  background-color: #192734;
+  color: #ffffff;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #8899a6;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #38444d;
+  border-top-color: #1da1f2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  background-color: #67000d;
+  color: #ff6b6b;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #38444d;
+}
+
+.results-header h2 {
+  color: #1da1f2;
+}
+
+.tweet-count {
+  color: #8899a6;
+}
+
+.tweets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tweet-card {
+  background-color: #192734;
+  border: 1px solid #38444d;
+  border-radius: 15px;
+  padding: 15px;
+  transition: border-color 0.2s;
+}
+
+.tweet-card:hover {
+  border-color: #1da1f2;
+}
+
+.tweet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.tweet-author {
+  color: #1da1f2;
+  font-weight: bold;
+}
+
+.tweet-type {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.tweet-type.tweet {
+  background-color: #1da1f2;
+  color: white;
+}
+
+.tweet-type.reply {
+  background-color: #17bf63;
+  color: white;
+}
+
+.tweet-type.retweet {
+  background-color: #794bc4;
+  color: white;
+}
+
+.tweet-text {
+  margin-bottom: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tweet-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #8899a6;
+  font-size: 14px;
+}
+
+.tweet-metrics {
+  display: flex;
+  gap: 15px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tweet-time {
+  color: #8899a6;
+}
